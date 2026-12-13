@@ -20,10 +20,21 @@ pipeline:
 
 parse:
   all: false
-  input: vlg2ch.json
-  files: []
+  input: null
+  files: 
+    - saratov_public.json
+    - volgograd.json
+    - ufarb02.json
+    - Penzachat.json
+    - samara_chat.json
+    - vlg2ch.json
+    - lipetskcity.json
+    - somniya.json
+    - to_best_world.json
+    - esoterics_chat.json
   limit: null
   replace: false
+
 
 filter:
   min_messages: 5
