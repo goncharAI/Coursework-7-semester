@@ -1,2 +1,30 @@
-*.docx
+# Виртуальные окружения
+venv/
+.venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# IDE и локальные настройки
+.idea/
+.vscode/
+
+# Секреты
+.env
+.env.*
+config.local.yaml
+
+# Данные и результаты пайплайна (генерируются локально)
+data/
 Датасет/
+dataset/
+
+# Документы и архивы
+*.doc
+*.docx
+*.pdf

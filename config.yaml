@@ -1,0 +1,101 @@
+project:
+  root: .
+
+paths:
+  dataset: Датасет/telegram
+  data: data
+  db: data/telegram.db
+  filtered: data/filtered
+  ner: data/ner
+  geo: data/geo
+  features: data/features
+  clusters: data/clusters
+  visualizations: data/visualizations
+  validation_report: data/validation_report.json
+
+# parse по умолчанию выключен: база уже собрана из 10 файлов.
+# Включи include_parse: true, чтобы пересобрать её заново.
+pipeline:
+  include_parse: false
+
+parse:
+  all: false
+  input: vlg2ch.json
+  files: []
+  limit: null
+  replace: false
+
+filter:
+  min_messages: 5
+  min_chat_messages: 10
+  min_date: "2013-08-01"
+  max_date: null
+  keep_service: false
+  bot_filter: drop
+  bot_min_messages: 100
+  max_url_ratio: 0.8
+  min_unique_ratio: 0.02
+  ner_min_chars: 3
+  chunk_size: 200000
+  compression: zstd
+
+ner:
+  batch_size: 500
+  min_entity_len: 2
+  refresh: false
+
+geocode:
+  min_mentions: 2
+  anchor_min_mentions: 3
+  anchor_min_share: 0.1
+  local_countrycodes: "ru,by,kz,ua,am,ge,md,az,lv,lt,ee"
+  min_importance: 0.5
+  rps: 1.0
+  timeout: 30
+  retries: 3
+  contact: ""
+  max_tasks: null
+  refresh_cache: false
+  retry_failed: false
+
+user_geo:
+  top_n: 5
+  radius_quantile: 0.75
+
+user_time:
+  min_messages: 20
+  min_active_days: 5
+  full_range: false
+
+model:
+  # Фактический список фиксирован в build_model_features.py.
+  numeric_features:
+    - log_n_messages
+    - local_evening_share
+    - local_night_share
+    - weekend_share
+    - hour_entropy
+    - tz_offset
+    - geo_lat
+    - geo_lon
+
+cluster:
+  place:
+    algo: dbscan
+    eps_km: 50
+    min_samples: 3
+    k: 6
+    linkage: average
+    min_cluster_size: 3
+  time:
+    algo: kmeans
+    k: null
+    min_k: 3
+    max_k: 7
+    min_samples: 5
+    covariance_type: full
+    linkage: ward
+  random_state: 42
+
+visualization:
+  top_segments: 15

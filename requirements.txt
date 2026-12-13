@@ -1,0 +1,23 @@
+# Прямые зависимости проекта, зафиксированные по версиям.
+# Установка:
+#   python -m pip install -r requirements.txt
+#
+# Для полного снимка окружения после установки:
+#   python -m pip freeze > requirements-lock.txt
+
+pandas==3.0.2
+pyarrow==22.0.0
+numpy==2.4.4
+ijson==3.5.0
+
+natasha==1.6.0
+pymorphy2==0.9.1
+
+scikit-learn==1.8.0
+
+matplotlib==3.10.8
+seaborn==0.13.2
+folium==0.20.0
+
+PyYAML==6.0.3
+streamlit==1.56.0
