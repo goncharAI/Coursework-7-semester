@@ -137,7 +137,8 @@ filter → ner → geo → user_geo → user_time → model → clusters → vis
 streamlit run app.py
 ```
 
-Либо одной командой (пайплайн + дашборд):
+## важное уточнение:
+Либо запуск одной командой (пайплайн + дашборд):
 
 ```bash
 ./run_all.sh
