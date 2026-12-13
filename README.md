@@ -141,11 +141,11 @@ filter → ner → geo → user_geo → user_time → model → clusters → vis
 streamlit run app.py
 ```
 
-## важное уточнение:
-Либо запуск одной командой (пайплайн + дашборд):
+важное уточнение:
+возможнн запуск одной командой (пайплайн + дашборд):
 
 ```bash
-./run_all.sh
+bash ./run_all.sh
 ```
 
 Полезные варианты `run_all.sh`:
